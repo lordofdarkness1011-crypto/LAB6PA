@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Custom ###
+*.log
+*.class
+.DS_Store
+.env
+*.md
+!README.md
