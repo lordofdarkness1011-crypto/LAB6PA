@@ -1,0 +1,25 @@
+
+Lab2: TDD en Servicios REST y CI/CD: ciclo Red-Green-Refactor aplicado a un endpoint, con flujo colaborativo en Git e integración continua
+Requisitos de finalización
+Apertura: jueves, 16 de julio de 2026, 00:00
+Cierre: domingo, 19 de julio de 2026, 00:00
+
+En el Laboratorio 1 escribiste pruebas después de tener el código (repositorio y controlador ya existían). En esta práctica se invierte el orden:
+aplicarás Test-Driven Development (TDD) para construir un nuevo endpoint REST siguiendo el ciclo Red, Green, Refactor, tal como se revisó en
+la lectura de la Unidad 3.
+
+
+Además, la práctica simula un entorno de desarrollo colaborativo: usarás ramas de Git para aislar tu trabajo y configurarás un pipeline de
+integración continua (CI) que ejecute automáticamente la batería de pruebas cada vez que se suba código, cerrando el ciclo entre TDD, control
+de versiones y CI/CD
+
+Objetivo general: Construir un nuevo endpoint REST aplicando el ciclo TDD (Red–Green–Refactor), integrado con un flujo de trabajo
+colaborativo en Git y validado mediante un pipeline de CI/CD.
+
+
+Objetivos específicos:
+
+    Crear una rama de trabajo (feature branch) para aislar el desarrollo del nuevo endpoint.
+    Aplicar el ciclo Red,Green, Refactor a nivel de servicio (PedidoService) y a nivel de integración end to end (PedidoController) para unendpoint de creación de pedidos.
+    Configurar un pipeline de CI/CD (GitHub Actions) que ejecute automáticamente mvn test en cada push.
+    Verificar que el pipeline se ejecute en verde antes de fusionar (merge) la rama de trabajo.

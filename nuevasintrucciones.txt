@@ -1,0 +1,149 @@
+
+Tarea 2: CICLO TDD Y GIT
+Requisitos de finalización
+Apertura: lunes, 13 de julio de 2026, 00:00
+Cierre: miércoles, 15 de julio de 2026, 00:00
+Objetivo
+
+Diseñar, en formato Test-First, los casos de prueba de una nueva funcionalidad ANTES de escribir cualquier línea de código de producción, y planificar el flujo de ramas y commits en Git que acompañaría su implementación bajo TDD. Esta tarea es preparatoria: no requiere tener el proyecto Spring Boot abierto ni ejecutar nada — es un ejercicio de diseño y razonamiento.
+Instrucciones generales
+
+    Trabajo individual, autónomo (fuera de horario de clase).
+    No escribas la implementación de la funcionalidad. El objetivo es practicar el pensamiento Test-First: pensar en los casos de prueba antes que en el código.
+    Completa las tres partes de este documento y súbelo al aula virtual en la fecha límite indicada por el docente.
+    Esta tarea es la base conceptual del Laboratorio 2, donde sí implementarás el código correspondiente a estos casos.
+
+Contexto: cancelar un Pedido
+
+Se necesita agregar un nuevo método a PedidoService: cancelarPedido(Long id). Reglas de negocio conocidas hasta ahora:
+
+    Un pedido en estado PENDIENTE o PAGADO puede cancelarse; al cancelarse, su estado cambia a CANCELADO.
+    Un pedido en estado ENVIADO no puede cancelarse (ya salió de bodega).
+    Un pedido que no existe (id inválido) no puede cancelarse.
+    Un pedido que ya está CANCELADO no debería poder cancelarse de nuevo.
+
+Nota: estas reglas son las que conoces hasta ahora. Parte de esta tarea es identificar si faltan casos que el enunciado no menciona explícitamente.
+ 
+Parte 1: Diseño de casos de prueba (Test-First)
+
+Antes de escribir código, completa la siguiente tabla con AL MENOS 5 casos de prueba para cancelarPedido(), incluyendo el caso feliz (ya resuelto como ejemplo), casos de error y al menos un caso límite que tú identifiques. Piensa en cada fila como el diseño de un futuro método @Test, siguiendo AAA.
+
+N°
+	
+
+Escenario
+	
+
+Arrange (precondición)
+	
+
+Act (acción)
+	
+
+Assert (resultado esperado)
+
+ 
+	
+
+Caso feliz
+	
+
+Existe un Pedido con id=1 y estado PENDIENTE
+	
+
+Se llama a cancelarPedido(1)
+	
+
+El pedido cambia a estado CANCELADO
+
+ 
+	
+
+ 
+	
+
+ 
+	
+
+ 
+	
+
+ 
+
+ 
+	
+
+ 
+	
+
+ 
+	
+
+ 
+	
+
+ 
+
+ 
+	
+
+ 
+	
+
+ 
+	
+
+ 
+	
+
+ 
+
+ 
+	
+
+ 
+	
+
+ 
+	
+
+ 
+	
+
+ 
+
+Parte 2: De un caso a código RED
+
+Elige el caso de error que consideres más importante de tu tabla (por ejemplo, intentar cancelar un pedido ya ENVIADO) y escribe el código Java del método de prueba correspondiente, tal como lo escribirías en la fase RED del ciclo TDD. No implementes cancelarPedido(): el test debe fallar porque el método aún no existe o no valida nada.
+
+@Test
+void should_TODO_completa_el_nombre_del_metodo() {
+    // Arrange: completa según tu caso elegido de la tabla
+    // Act
+    // Assert
+}
+
+Parte 3: Planificación del flujo Git bajo TDD
+
+Sin ejecutar nada todavía, planifica cómo organizarías tu trabajo en Git para implementar cancelarPedido() siguiendo TDD. Completa:
+
+    Nombre de la rama de trabajo que crearías (siguiendo la convención feature/...).
+    La secuencia de al menos 3 commits que harías (uno por cada fase RED, GREEN y REFACTOR), con el mensaje exacto de cada uno.
+    Una frase explicando por qué NO se debe hacer un solo commit gigante al final con todo el código.
+
+# Ejemplo de estructura a completar (formato):
+git checkout -b feature/________________
+ 
+# Commit 1 (RED):
+git commit -m "red: ____________________________"
+ 
+# Commit 2 (GREEN):
+git commit -m "green: __________________________"
+ 
+# Commit 3 (REFACTOR):
+git commit -m "refactor: _______________________"
+
+Entregable
+
+    Documento (Word o PDF) con las tres partes completas.
+
